@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #f7f5f0;
+  --fg: #1a1a1a;
+  --muted: #6b665c;
+  --accent: #ff4f1f;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #08090b;
+    --fg: #ececec;
+    --muted: #8b8f96;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-inter);
+  --font-title: var(--font-inter);
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Pin comum (etapa 2): miniatura com borda branca. Área de toque 44px. */
+.pin {
+  width: 44px;
+  height: 44px;
+  padding: 3px;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.25);
+  cursor: pointer;
+}
+.pin img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 7px;
+  display: block;
+}
