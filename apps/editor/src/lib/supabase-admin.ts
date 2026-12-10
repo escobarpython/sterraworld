@@ -8,8 +8,11 @@ const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
 export const supabaseConfigured = Boolean(url && key);
 
-function headers(extra: Record<string, string> = {}) {
-  return { apikey: key!, Authorization: `Bearer ${key}`, ...extra };
+// Chaves novas (sb_secret_…) não são JWT: vão só no header apikey.
+// Chaves antigas (JWT service_role) também precisam do Authorization.
+function headers(extra: Record<string, string> = {}): Record<string, string> {
+  const auth: Record<string, string> = key!.startsWith("sb_") ? {} : { Authorization: `Bearer ${key}` };
+  return { apikey: key!, ...auth, ...extra };
 }
 
 export async function rateLimitHit(ipHash: string): Promise<boolean> {

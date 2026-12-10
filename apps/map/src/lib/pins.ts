@@ -14,7 +14,7 @@ export async function getApprovedPins(limit = 500): Promise<Pin[]> {
   if (!url || !key) return mockPins.slice(0, limit);
   const res = await fetch(
     `${url}/rest/v1/pins?select=id,photo_url,lat,lng,caption,is_cutout,created_at&status=eq.approved&order=created_at.desc&limit=${limit}`,
-    { headers: { apikey: key, Authorization: `Bearer ${key}` } },
+    { headers: key.startsWith("sb_") ? { apikey: key } : { apikey: key, Authorization: `Bearer ${key}` } },
   );
   if (!res.ok) return [];
   return res.json();
