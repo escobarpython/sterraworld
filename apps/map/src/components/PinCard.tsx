@@ -24,7 +24,7 @@ export default function PinCard({ pin, onClose }: { pin: Pin; onClose: () => voi
         role="dialog"
         aria-modal="true"
         aria-label={pin.caption ?? "Adesivo"}
-        className="card w-full max-w-sm rounded-2xl bg-bg p-4 shadow-2xl"
+        className="card w-full max-w-sm rounded-2xl border border-accent/40 bg-surface p-4 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className={`card-photo ${pin.is_cutout ? "is-cutout" : ""}`} style={{ viewTransitionName: "sticker" }}>
@@ -42,7 +42,7 @@ export default function PinCard({ pin, onClose }: { pin: Pin; onClose: () => voi
             href={pin.photo_url}
             target="_blank"
             rel="noopener"
-            className="flex min-h-11 flex-1 items-center justify-center rounded-xl bg-fg/5 px-4 text-sm font-medium"
+            className="flex min-h-11 flex-1 items-center justify-center rounded-xl bg-fg/10 px-4 text-sm font-medium"
           >
             Abrir foto
           </a>
@@ -50,7 +50,7 @@ export default function PinCard({ pin, onClose }: { pin: Pin; onClose: () => voi
             ref={closeRef}
             type="button"
             onClick={onClose}
-            className="min-h-11 flex-1 rounded-xl bg-accent px-4 text-sm font-medium text-white"
+            className="min-h-11 flex-1 rounded-xl bg-[image:var(--grad)] px-4 text-sm font-bold text-[#1a0b33]"
           >
             Fechar
           </button>

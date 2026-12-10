@@ -7,7 +7,7 @@ type IOSOrientation = typeof DeviceOrientationEvent & {
 };
 
 // Ponteiro e giroscópio escrevem UMA variável por eixo (--fx, --fy, de -1 a 1)
-// no contêiner, uma vez por quadro. Todos os adesivos leem dela via CSS.
+// no <html>, uma vez por quadro. Todos os adesivos leem dela via CSS.
 // Com prefers-reduced-motion nada é escutado e o foil fica estático.
 export function useFoil(ref: RefObject<HTMLElement | null>) {
   const [gyroOn, setGyroOn] = useState(false);
@@ -22,10 +22,12 @@ export function useFoil(ref: RefObject<HTMLElement | null>) {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let fx = 0, fy = 0, raf = 0;
+    // Escreve no <html> para o título também ler as mesmas variáveis.
+    const root = document.documentElement;
     const flush = () => {
       raf = 0;
-      el.style.setProperty("--fx", fx.toFixed(3));
-      el.style.setProperty("--fy", fy.toFixed(3));
+      root.style.setProperty("--fx", fx.toFixed(3));
+      root.style.setProperty("--fy", fy.toFixed(3));
     };
     const set = (x: number, y: number) => {
       fx = Math.max(-1, Math.min(1, x));
@@ -35,10 +37,9 @@ export function useFoil(ref: RefObject<HTMLElement | null>) {
 
     // Ponteiro (mouse e arraste no toque)
     const onPointer = (e: PointerEvent) => {
-      const r = el.getBoundingClientRect();
-      set(((e.clientX - r.left) / r.width) * 2 - 1, ((e.clientY - r.top) / r.height) * 2 - 1);
+      set((e.clientX / innerWidth) * 2 - 1, (e.clientY / innerHeight) * 2 - 1);
     };
-    el.addEventListener("pointermove", onPointer, { passive: true });
+    window.addEventListener("pointermove", onPointer, { passive: true });
 
     // Inclinação do aparelho
     const onTilt = (e: DeviceOrientationEvent) => {
@@ -54,7 +55,7 @@ export function useFoil(ref: RefObject<HTMLElement | null>) {
     }
 
     return () => {
-      el.removeEventListener("pointermove", onPointer);
+      window.removeEventListener("pointermove", onPointer);
       window.removeEventListener("deviceorientation", onTilt);
       if (raf) cancelAnimationFrame(raf);
     };

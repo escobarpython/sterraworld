@@ -5,6 +5,7 @@ import { flushSync } from "react-dom";
 import dynamic from "next/dynamic";
 import { preparePhoto, type Prepared } from "@/lib/photo";
 import type { LatLng } from "./LocationPicker";
+import AddressSearch from "./AddressSearch";
 
 const LocationPicker = dynamic(() => import("./LocationPicker"), {
   ssr: false,
@@ -35,7 +36,6 @@ export default function Editor({ mapUrl, turnstileSiteKey }: { mapUrl: string; t
   const [caption, setCaption] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [testMode, setTestMode] = useState(false);
-  const fileRef = useRef<HTMLInputElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
   const errorRef = useRef<HTMLParagraphElement>(null);
   const captionId = useId();
@@ -156,19 +156,36 @@ export default function Editor({ mapUrl, turnstileSiteKey }: { mapUrl: string; t
       <fieldset className="space-y-3">
         <legend className="step">1. Foto do adesivo</legend>
         {photo ? <Preview photo={photo} /> : null}
+        {/* Duas entradas: com capture abre direto a câmera; sem, abre a galeria/arquivos. */}
         <input
-          ref={fileRef}
           type="file"
-          accept="image/jpeg,image/png,image/webp,image/heic,image/heif,image/*"
+          accept="image/*"
           capture="environment"
           onChange={onFile}
           className="sr-only"
-          id="photo-input"
-          disabled={sending}
+          id="photo-camera"
+          disabled={sending || preparing}
         />
-        <label htmlFor="photo-input" className={`btn ${photo ? "" : "btn-primary"}`} aria-busy={preparing}>
-          {preparing ? "Preparando foto…" : photo ? "Trocar foto" : "Tirar ou escolher foto"}
-        </label>
+        <input
+          type="file"
+          accept="image/jpeg,image/png,image/webp,image/heic,image/heif,image/*"
+          onChange={onFile}
+          className="sr-only"
+          id="photo-input"
+          disabled={sending || preparing}
+        />
+        {preparing ? (
+          <p className="btn" aria-live="polite">Preparando foto…</p>
+        ) : (
+          <div className="grid grid-cols-2 gap-3">
+            <label htmlFor="photo-camera" className={`btn ${photo ? "" : "btn-primary"}`}>
+              📷 Tirar foto
+            </label>
+            <label htmlFor="photo-input" className="btn">
+              🖼️ Da galeria
+            </label>
+          </div>
+        )}
         <p className="hint">A localização escondida na foto é apagada antes do envio.</p>
       </fieldset>
 
@@ -176,14 +193,15 @@ export default function Editor({ mapUrl, turnstileSiteKey }: { mapUrl: string; t
       {photo && (
         <fieldset className="space-y-3">
           <legend className="step">2. Onde ele está</legend>
-          <button type="button" onClick={useMyLocation} className="btn" disabled={locating || sending}>
-            {locating ? "Procurando…" : "Usar minha localização"}
+          <AddressSearch near={loc} onPick={onPick} />
+          <button type="button" onClick={useMyLocation} className="btn w-full" disabled={locating || sending}>
+            {locating ? "Procurando…" : "📍 Usar minha localização"}
           </button>
           <LocationPicker value={loc} onChange={onPick} />
           <p className="hint" aria-live="polite">
             {loc
               ? `${sourceLabel(locSource)}: ${loc.lat.toFixed(5)}, ${loc.lng.toFixed(5)}. Arraste o pin para ajustar.`
-              : "Toque no mapa para marcar o ponto."}
+              : "Busque o endereço, use sua localização ou toque no mapa."}
           </p>
         </fieldset>
       )}
@@ -224,7 +242,7 @@ export default function Editor({ mapUrl, turnstileSiteKey }: { mapUrl: string; t
       )}
 
       {error && (
-        <p ref={errorRef} tabIndex={-1} role="alert" className="border-2 border-accent p-3 text-sm font-bold text-accent">
+        <p ref={errorRef} tabIndex={-1} role="alert" className="border-2 border-[#ff7a9a] bg-[#ff7a9a]/10 p-3 text-sm font-bold text-[#ffa3b8]">
           {error}
         </p>
       )}

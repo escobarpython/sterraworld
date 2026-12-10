@@ -34,7 +34,7 @@ export default function LocationPicker({ value, onChange }: { value: LatLng | nu
         attributionControl: { compact: true },
       });
       mapRef.current = map;
-      const marker = new Marker({ draggable: true, color: "#d63a0c" });
+      const marker = new Marker({ draggable: true, color: "#8b5cf6" });
       markerRef.current = marker;
       if (start) marker.setLngLat([start.lng, start.lat]).addTo(map);
       marker.on("dragend", () => {

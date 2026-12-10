@@ -57,7 +57,6 @@ export default function Globe({ pins }: { pins: Pin[] }) {
   useEffect(() => {
     let disposed = false;
     let map: MLMap | undefined;
-    const dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
 
     const index = new Supercluster<{ pin: Pin }>({ radius: 80, maxZoom: 14 });
     index.load(
@@ -76,7 +75,8 @@ export default function Globe({ pins }: { pins: Pin[] }) {
       setWorkerUrl("/maplibre-gl-worker.mjs");
       const m = new MapGL({
         container: mapRef.current,
-        style: sterraStyle(dark),
+        style: sterraStyle(),
+        maxZoom: 18,
         center: [-30, 10],
         zoom: window.innerWidth < 600 ? 1.4 : 1.8,
         attributionControl: { compact: true },

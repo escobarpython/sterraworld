@@ -1,17 +1,14 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #f7f5f0;
-  --fg: #1a1a1a;
-  --muted: #6b665c;
-  --accent: #d63a0c; /* 4.6:1 com texto branco */
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #08090b;
-    --fg: #ececec;
-    --muted: #8b8f96;
-  }
+  /* Sterra: preto + roxo. Tema único escuro, é a identidade da marca. */
+  --bg: #05030a;
+  --surface: #120c22;
+  --fg: #f3efff;
+  --muted: #a99bd0;
+  --accent: #7c3aed;            /* 5.7:1 com texto branco */
+  --grad: linear-gradient(135deg, #e9d5ff 0%, #c084fc 28%, #8b5cf6 55%, #6d28d9 78%, #3b0764 100%);
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -20,7 +17,8 @@
   --color-muted: var(--muted);
   --color-accent: var(--accent);
   --font-sans: var(--font-inter);
-  --font-title: var(--font-inter);
+  --font-title: var(--font-unbounded);
+  --color-surface: var(--surface);
 }
 
 body {
@@ -34,9 +32,68 @@ body {
   outline-offset: 2px;
 }
 
+/* ------------------------------------------------------------ título */
+/* --fx/--fy (-1..1) vêm de UM lugar: o <html> (use-foil.ts). */
+:root { --fx: 0; --fy: 0; }
+
+/* "STERRAWORLD" como um adesivo die-cut: letra pesada em degradê roxo,
+   contorno branco grosso, sombra, e um foil que corre com o ponteiro/inclinação. */
+.wordmark {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-unbounded), system-ui, sans-serif;
+  font-weight: 900;
+  font-size: clamp(2.4rem, 13vw, 5rem);
+  line-height: 0.86;
+  letter-spacing: -0.02em;
+  transform: rotate(-4deg);
+  transform-origin: left top;
+  /* borda de vinil: drop-shadows brancos em volta + sombra de "descolado" */
+  filter:
+    drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff)
+    drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff)
+    drop-shadow(0 10px 14px rgb(124 58 237 / 0.55));
+}
+.wordmark span {
+  background-image:
+    linear-gradient(115deg, transparent 35%, rgb(255 255 255 / 0.85) 47%, transparent 58%),
+    var(--grad);
+  background-size: 300% 100%, 100% 100%;
+  background-position: calc(50% - var(--fx) * 60%) 0, 0 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.wordmark span:last-child { padding-left: 0.5em; }
+
+.count-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: 0.25rem;
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  background: rgb(18 12 34 / 0.75);
+  border: 1px solid rgb(139 92 246 / 0.45);
+  backdrop-filter: blur(8px);
+  font-size: 0.85rem;
+  color: var(--fg);
+}
+.count-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #a855f7;
+  box-shadow: 0 0 0 0 rgb(168 85 247 / 0.7);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  70% { box-shadow: 0 0 0 8px rgb(168 85 247 / 0); }
+  100% { box-shadow: 0 0 0 0 rgb(168 85 247 / 0); }
+}
+
 /* ------------------------------------------------------------ adesivos */
-/* --fx/--fy (-1..1) vêm de UM lugar: o contêiner .foil-scope (use-foil.ts). */
-.foil-scope { --fx: 0; --fy: 0; }
 
 .sticker {
   /* área de toque de 44px+; o transform do MapLibre fica neste elemento */
@@ -154,7 +211,7 @@ body {
 }
 
 /* ------------------------------------------------------------ cartão */
-.card-backdrop { background: rgb(0 0 0 / 0.35); }
+.card-backdrop { background: rgb(5 3 10 / 0.6); backdrop-filter: blur(2px); }
 .card-photo {
   aspect-ratio: 1;
   border: 6px solid #fff;
@@ -173,6 +230,7 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .stick-in .sticker-face { animation: none; }
   .sticker-face { transition: none; }
+  .count-dot { animation: none; }
   ::view-transition-group(*),
   ::view-transition-old(*),
   ::view-transition-new(*) { animation: none !important; }
