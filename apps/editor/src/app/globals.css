@@ -110,6 +110,59 @@ body {
 
 .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 
+/* ------------------------------------------------------------ créditos */
+.credits {
+  margin-top: 5rem;
+  padding-top: 2.5rem;
+  border-top: 2px dashed rgb(243 239 255 / 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  text-align: center;
+}
+.credits-logo { width: 200px; height: auto; opacity: 0.95; }
+.credits-by { font-size: 1.05rem; font-weight: 600; }
+.credits-link {
+  font-weight: 800;
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-decoration: underline;
+  text-decoration-color: #8b5cf6;
+  text-underline-offset: 4px;
+}
+.hire {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 48px;
+  padding: 0.5rem 1rem;
+  font-weight: 800;
+  font-size: 1.2rem;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+.hire-text {
+  background: linear-gradient(90deg, #c084fc, #f472b6, #facc15, #f472b6, #c084fc);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 3s linear infinite;
+}
+.hire-arrows { display: inline-flex; font-size: 1.1rem; }
+.hire-arrows span { display: inline-block; animation: nudge 1s ease-in-out infinite; }
+.hire-arrows span:nth-child(2) { animation-delay: 0.12s; }
+.hire-arrows span:nth-child(3) { animation-delay: 0.24s; }
+.hire-arrows-back { transform: scaleX(-1); }
+.hire:hover .hire-arrows span { animation-duration: 0.5s; }
+.credits-handle { font-size: 0.75rem; color: var(--muted); }
+@keyframes nudge { 50% { transform: translateX(4px); } }
+@keyframes shimmer { to { background-position: -200% 0; } }
+
 @media (prefers-reduced-motion: reduce) {
   .btn { transition: none; }
+  .hire-text, .hire-arrows span { animation: none; }
 }

@@ -53,8 +53,9 @@ export async function insertPin(pin: {
   lng: number;
   caption: string | null;
   is_cutout: boolean;
+  status: "pending" | "approved";
 }) {
-  // status não é enviado: o default do banco ('pending') sempre vale.
+  // status é decidido aqui no servidor (AUTO_APPROVE), nunca vem do cliente.
   const res = await fetch(`${url}/rest/v1/pins`, {
     method: "POST",
     headers: headers({ "Content-Type": "application/json", Prefer: "return=minimal" }),

@@ -77,6 +77,8 @@ export async function POST(req: Request) {
   }
 
   const id = randomUUID();
+  // Aprovação automática: decidida só por variável de ambiente do servidor.
+  const status = process.env.AUTO_APPROVE === "true" ? "approved" : "pending";
 
   if (!supabaseConfigured) {
     // Modo de teste local: tudo validado, nada gravado.
@@ -87,7 +89,7 @@ export async function POST(req: Request) {
   try {
     const photo_url = await uploadPhoto(id, webp);
     try {
-      await insertPin({ id, photo_url, lat, lng, caption, is_cutout: isCutout });
+      await insertPin({ id, photo_url, lat, lng, caption, is_cutout: isCutout, status });
     } catch (e) {
       await deletePhoto(id);
       throw e;
@@ -97,7 +99,7 @@ export async function POST(req: Request) {
     return fail(503, "Não deu para salvar agora. Tente de novo em instantes.");
   }
 
-  return ok();
+  return ok({ approved: status === "approved" });
 }
 
 function clientIp(req: Request) {

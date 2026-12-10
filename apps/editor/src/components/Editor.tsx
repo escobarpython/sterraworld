@@ -36,6 +36,7 @@ export default function Editor({ mapUrl, turnstileSiteKey }: { mapUrl: string; t
   const [caption, setCaption] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [testMode, setTestMode] = useState(false);
+  const [approved, setApproved] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
   const errorRef = useRef<HTMLParagraphElement>(null);
   const captionId = useId();
@@ -107,10 +108,11 @@ export default function Editor({ mapUrl, turnstileSiteKey }: { mapUrl: string; t
 
     try {
       const res = await fetch("/api/pins", { method: "POST", body: fd });
-      const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string; test?: boolean };
+      const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string; test?: boolean; approved?: boolean };
       if (!res.ok || !data.ok) throw new Error(data.error ?? "Não deu para salvar agora. Tente de novo.");
       transition(() => {
         setTestMode(Boolean(data.test));
+        setApproved(Boolean(data.approved));
         setPhase("done");
         window.scrollTo(0, 0);
       });
@@ -134,7 +136,11 @@ export default function Editor({ mapUrl, turnstileSiteKey }: { mapUrl: string; t
     return (
       <section className="space-y-6" aria-live="polite">
         {photo && <Preview photo={photo} compact />}
-        <h2 className="text-2xl font-bold">Seu pin foi enviado e aparece no mapa depois da aprovação.</h2>
+        <h2 className="text-2xl font-bold">
+          {approved
+            ? "Seu adesivo está no mapa! Pode levar um minutinho para aparecer."
+            : "Seu pin foi enviado e aparece no mapa depois da aprovação."}
+        </h2>
         {testMode && (
           <p className="border-2 border-dashed border-fg p-3 text-sm">
             Modo de teste: nada foi gravado (Supabase não configurado).

@@ -17,7 +17,7 @@
   --color-muted: var(--muted);
   --color-accent: var(--accent);
   --font-sans: var(--font-inter);
-  --font-title: var(--font-unbounded);
+  --font-title: var(--font-inter);
   --color-surface: var(--surface);
 }
 
@@ -36,62 +36,30 @@ body {
 /* --fx/--fy (-1..1) vêm de UM lugar: o <html> (use-foil.ts). */
 :root { --fx: 0; --fy: 0; }
 
-/* "STERRAWORLD" como um adesivo die-cut: letra pesada em degradê roxo,
-   contorno branco grosso, sombra, e um foil que corre com o ponteiro/inclinação. */
-.wordmark {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  font-family: var(--font-unbounded), system-ui, sans-serif;
-  font-weight: 900;
-  font-size: clamp(2.4rem, 13vw, 5rem);
-  line-height: 0.86;
-  letter-spacing: -0.02em;
-  transform: rotate(-4deg);
-  transform-origin: left top;
-  /* borda de vinil: drop-shadows brancos em volta + sombra de "descolado" */
-  filter:
-    drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff)
-    drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff)
-    drop-shadow(0 10px 14px rgb(124 58 237 / 0.55));
-}
-.wordmark span {
-  background-image:
-    linear-gradient(115deg, transparent 35%, rgb(255 255 255 / 0.85) 47%, transparent 58%),
-    var(--grad);
-  background-size: 300% 100%, 100% 100%;
-  background-position: calc(50% - var(--fx) * 60%) 0, 0 0;
+/* Título discreto, como antes; o roxo entra só no degradê do texto. */
+.brand {
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  background: var(--grad);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
-.wordmark span:last-child { padding-left: 0.5em; }
 
-.count-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin-left: 0.25rem;
-  padding: 0.4rem 0.8rem;
-  border-radius: 999px;
-  background: rgb(18 12 34 / 0.75);
-  border: 1px solid rgb(139 92 246 / 0.45);
-  backdrop-filter: blur(8px);
-  font-size: 0.85rem;
-  color: var(--fg);
+/* Assinatura Sterradev, discreta no canto superior direito. */
+.signature {
+  position: absolute;
+  z-index: 1;
+  right: 8px;
+  top: 12px;
+  display: block;
+  padding: 8px;
+  opacity: 0.55;
+  transition: opacity 150ms;
 }
-.count-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 999px;
-  background: #a855f7;
-  box-shadow: 0 0 0 0 rgb(168 85 247 / 0.7);
-  animation: pulse 2s infinite;
-}
-@keyframes pulse {
-  70% { box-shadow: 0 0 0 8px rgb(168 85 247 / 0); }
-  100% { box-shadow: 0 0 0 0 rgb(168 85 247 / 0); }
-}
+.signature:hover, .signature:focus-visible { opacity: 1; }
+.signature img { display: block; height: 16px; width: auto; }
 
 /* ------------------------------------------------------------ adesivos */
 
@@ -230,7 +198,6 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .stick-in .sticker-face { animation: none; }
   .sticker-face { transition: none; }
-  .count-dot { animation: none; }
   ::view-transition-group(*),
   ::view-transition-old(*),
   ::view-transition-new(*) { animation: none !important; }

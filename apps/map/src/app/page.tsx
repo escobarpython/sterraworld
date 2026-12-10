@@ -6,19 +6,24 @@ export default async function Home() {
   return (
     <main className="relative h-dvh w-full overflow-hidden">
       <Globe pins={pins} />
-      <header className="pointer-events-none absolute left-4 top-4 z-[1] flex flex-col items-start gap-3">
-        <h1 className="wordmark" aria-label="Sterraworld">
-          <span aria-hidden="true">STERRA</span>
-          <span aria-hidden="true">WORLD</span>
-        </h1>
-        <p className="count-pill">
-          <span className="count-dot" aria-hidden="true" />
-          <span className="tabular-nums font-semibold">{pins.length}</span>{" "}
-          {pins.length === 1 ? "adesivo colado" : "adesivos colados"}
-        </p>
+      <header className="pointer-events-none absolute left-4 top-4 z-[1] flex items-baseline gap-3">
+        <h1 className="brand">Sterraworld</h1>
+        <span className="text-sm text-muted tabular-nums">
+          {pins.length} {pins.length === 1 ? "adesivo" : "adesivos"}
+        </span>
       </header>
+      <a
+        href="https://www.linkedin.com/in/escobarpython"
+        target="_blank"
+        rel="noopener"
+        className="signature"
+        aria-label="Feito pela Sterradev"
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/sterradev.webp" alt="" width={90} height={18} />
+      </a>
       {pins.length === 0 && (
-        <p className="pointer-events-none absolute inset-x-0 bottom-10 text-center text-sm text-muted">
+        <p className="pointer-events-none absolute inset-x-0 bottom-24 px-4 text-center text-sm text-muted">
           Nenhum adesivo ainda. O mundo está limpo demais.
         </p>
       )}

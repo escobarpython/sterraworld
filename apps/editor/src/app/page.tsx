@@ -1,4 +1,5 @@
 import Editor from "@/components/Editor";
+import Footer from "@/components/Footer";
 
 export default function Page() {
   const mapUrl = process.env.NEXT_PUBLIC_MAP_URL ?? "https://sterraworld.fun";
@@ -17,6 +18,7 @@ export default function Page() {
         </h1>
       </header>
       <Editor mapUrl={mapUrl} turnstileSiteKey={turnstile} />
+      <Footer />
     </main>
   );
 }
