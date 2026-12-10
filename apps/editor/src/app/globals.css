@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #f4f1ea;
+  --fg: #111111;
+  --muted: #55524b;
+  --accent: #d63a0c;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111111;
+    --fg: #f1efe9;
+    --muted: #a9a59c;
+    --accent: #ff6a3d;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --font-mono: var(--font-mono);
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-mono), ui-monospace, monospace;
+}
+
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.step { font-weight: 700; font-size: 1.05rem; margin-bottom: 0.5rem; }
+.hint { font-size: 0.8rem; color: var(--muted); }
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 1rem;
+  border: 2px solid var(--fg);
+  background: var(--bg);
+  color: var(--fg);
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 var(--fg);
+  transition: transform 80ms, box-shadow 80ms;
+}
+.btn:active { transform: translate(4px, 4px); box-shadow: none; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-primary { background: var(--accent); border-color: var(--fg); color: #fff; }
+@media (prefers-color-scheme: dark) { .btn-primary { color: #111; } }
+
+.field {
+  width: 100%;
+  padding: 0.75rem;
+  border: 2px solid var(--fg);
+  background: transparent;
+  font: inherit;
+  resize: vertical;
+}
+
+/* Prévia já com cara de adesivo: borda branca grossa e cantos arredondados. */
+.preview {
+  max-height: 60vh;
+  margin-inline: auto;
+  border: 8px solid #fff;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.2), 0 8px 18px -6px rgb(0 0 0 / 0.35);
+  view-transition-name: preview;
+}
+.preview img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn { transition: none; }
+}
