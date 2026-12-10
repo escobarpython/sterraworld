@@ -4,7 +4,7 @@
   --bg: #f7f5f0;
   --fg: #1a1a1a;
   --muted: #6b665c;
-  --accent: #ff4f1f;
+  --accent: #d63a0c; /* 4.6:1 com texto branco */
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -34,20 +34,146 @@ body {
   outline-offset: 2px;
 }
 
-/* Pin comum (etapa 2): miniatura com borda branca. Área de toque 44px. */
-.pin {
-  width: 44px;
-  height: 44px;
-  padding: 3px;
-  border-radius: 10px;
-  background: #fff;
-  box-shadow: 0 2px 6px rgb(0 0 0 / 0.25);
+/* ------------------------------------------------------------ adesivos */
+/* --fx/--fy (-1..1) vêm de UM lugar: o contêiner .foil-scope (use-foil.ts). */
+.foil-scope { --fx: 0; --fy: 0; }
+
+.sticker {
+  /* área de toque de 44px+; o transform do MapLibre fica neste elemento */
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 0;
+  background: none;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
-.pin img {
+
+.sticker-face {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 4px solid #fff;              /* borda de vinil die-cut */
+  border-radius: 12px;
+  background: #fff;
+  overflow: hidden;
+  transform: rotate(var(--tilt, 0deg));
+  box-shadow: 0 1px 1px rgb(0 0 0 / 0.15), 0 4px 10px -2px rgb(0 0 0 / 0.35);
+  transition: transform 160ms ease;
+}
+.sticker:hover .sticker-face,
+.sticker:focus-visible .sticker-face { transform: rotate(0deg) scale(1.08); }
+
+.sticker-face img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: 7px;
-  display: block;
+  border-radius: 8px;
+  pointer-events: none;
+}
+
+/* Recorte: a borda branca já vem desenhada no WebP; só sombra seguindo a forma. */
+.sticker-face.is-cutout {
+  border: 0;
+  background: none;
+  overflow: visible;
+  box-shadow: none;
+  filter: drop-shadow(0 3px 4px rgb(0 0 0 / 0.35));
+}
+.sticker-face.is-cutout img { object-fit: contain; border-radius: 0; }
+
+/* Foil holográfico: estático por padrão, reage só nos adesivos "vivos". */
+.foil {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  mix-blend-mode: color-dodge;
+  opacity: 0.18;
+  background:
+    linear-gradient(115deg, transparent 30%, rgb(255 255 255 / 0.7) 48%, transparent 62%),
+    conic-gradient(from 200deg at 50% 50%, #ff7ac6, #ffd36e, #7dffb0, #6ec8ff, #b98bff, #ff7ac6);
+  background-size: 250% 250%, 100% 100%;
+  background-position: 50% 50%, center;
+}
+.sticker-face.is-cutout .foil {
+  /* foil só dentro do recorte */
+  -webkit-mask: var(--mask) center / contain no-repeat;
+  mask: var(--mask) center / contain no-repeat;
+}
+.sticker.is-live .foil {
+  opacity: calc(0.3 + 0.25 * max(var(--fx), calc(var(--fx) * -1)));
+  background-position:
+    calc(50% + var(--fx) * 40%) calc(50% + var(--fy) * 40%),
+    center;
+  filter: hue-rotate(calc(var(--fx) * 60deg + var(--fy) * 30deg));
+}
+
+/* "Descola e gruda": uma vez, quando o adesivo aparece pela primeira vez. */
+.stick-in .sticker-face { animation: stick 420ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+@keyframes stick {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px) rotate(calc(var(--tilt) + 14deg)) scale(1.25);
+    box-shadow: 0 14px 18px -6px rgb(0 0 0 / 0.3);
+  }
+  60% { opacity: 1; transform: translateY(0) rotate(calc(var(--tilt) - 2deg)) scale(0.97); }
+  100% { transform: rotate(var(--tilt)) scale(1); }
+}
+
+/* Pilha (cluster): duas folhas atrás e o número. */
+.stack { position: relative; }
+.stack::before,
+.stack::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.25);
+}
+.stack::before { transform: rotate(9deg) translate(3px, 2px); }
+.stack::after  { transform: rotate(-7deg) translate(-3px, 1px); }
+.stack .sticker-face { z-index: 1; }
+.stack-count {
+  position: absolute;
+  z-index: 2;
+  right: -8px;
+  top: -8px;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font: 600 12px/24px var(--font-sans), system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 0 0 2px #fff;
+}
+
+/* ------------------------------------------------------------ cartão */
+.card-backdrop { background: rgb(0 0 0 / 0.35); }
+.card-photo {
+  aspect-ratio: 1;
+  border: 6px solid #fff;
+  border-radius: 16px;
+  background: #fff;
+  overflow: hidden;
+  box-shadow: 0 6px 20px -6px rgb(0 0 0 / 0.4);
+}
+.card-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.card-photo.is-cutout { border: 0; background: none; box-shadow: none; filter: drop-shadow(0 6px 10px rgb(0 0 0 / 0.35)); }
+.card-photo.is-cutout img { object-fit: contain; }
+
+::view-transition-group(sticker) { animation-duration: 320ms; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
+
+/* ------------------------------------------------------------ movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+  .stick-in .sticker-face { animation: none; }
+  .sticker-face { transition: none; }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none !important; }
 }
