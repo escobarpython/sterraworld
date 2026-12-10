@@ -19,7 +19,7 @@ export async function rateLimitHit(ipHash: string): Promise<boolean> {
   const res = await fetch(`${url}/rest/v1/rpc/rate_limit_hit`, {
     method: "POST",
     headers: headers({ "Content-Type": "application/json" }),
-    body: JSON.stringify({ p_ip_hash: ipHash, p_max: 5, p_window: "1 hour" }),
+    body: JSON.stringify({ p_ip_hash: ipHash, p_max: 30, p_window: "1 hour" }),
     cache: "no-store",
   });
   if (!res.ok) throw new Error(`rate_limit_hit ${res.status}`);
