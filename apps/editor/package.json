@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start -p 3001",
     "lint": "eslint",
-    "copy-worker": "cp node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs public/",
+    "copy-worker": "mkdir -p public && cp node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs public/",
     "predev": "npm run copy-worker",
     "prebuild": "npm run copy-worker"
   },
